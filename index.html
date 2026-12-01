@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- ========== TWITTER / X PLAYER CARD ========== -->
+  <meta name="twitter:card" content="player">
+  <meta name="twitter:site" content="@TU_USUARIO_DE_X">
+  <meta name="twitter:title" content="Recuperando El Tempo Perdido">
+  <meta name="twitter:description" content="Video completo disponible. Toca para reproducir.">
+  <meta name="twitter:image" content="https://TU_USUARIO.github.io/NOMBRE-REPO/thumbnail.jpg">
+  <meta name="twitter:player" content="https://TU_USUARIO.github.io/NOMBRE-REPO/player.html">
+  <meta name="twitter:player:width" content="640">
+  <meta name="twitter:player:height" content="360">
+  
+  <!-- Open Graph (ayuda también) -->
+  <meta property="og:title" content="Recuperando El Tempo Perdido">
+  <meta property="og:description" content="Video completo disponible">
+  <meta property="og:image" content="https://TU_USUARIO.github.io/NOMBRE-REPO/thumbnail.jpg">
+  <meta property="og:type" content="video.other">
+  
+  <title>Recuperando El Tempo Perdido</title>
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0f0f0f;
+      color: white;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+    .container {
+      max-width: 480px;
+      width: 100%;
+    }
+    .thumbnail {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      background: #1a1a1a;
+      aspect-ratio: 16/9;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 72px;
+      height: 72px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .play-btn:hover {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+    .play-btn svg {
+      width: 28px;
+      height: 28px;
+      margin-left: 4px;
+      fill: #000;
+    }
+    h1 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    p {
+      color: #aaa;
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+    }
+    .btn {
+      display: inline-block;
+      background: #1d9bf0;
+      color: white;
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+    .btn:hover {
+      background: #1a8cd8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="thumbnail" onclick="window.location.href='player.html'">
+      <!-- Cambia esta imagen por una miniatura tuya (recomendado 1280x720) -->
+      <img src="thumbnail.jpg" alt="Miniatura del video" onerror="this.src= ' https://i.postimg.cc/jjMtck1X/vlcsnap-2026-12-01-14h02m03s685.png '">
+      <div class="play-btn">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+    </div>
+    
+    <h1>Recuperando El Tempo Perdido</h1>
+    <p>Toca el botón para reproducir el video completo</p>
+    
+    <a href="player.html" class="btn">▶ Reproducir ahora</a>
+  </div>
+</body>
+</html>
