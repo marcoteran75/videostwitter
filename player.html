@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reproduciendo...</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      background: #000;
+      overflow: hidden;
+    }
+    .wrapper {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: white;
+      font-family: system-ui, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .fallback {
+      display: none;
+      max-width: 400px;
+    }
+    .fallback h2 {
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+    }
+    .fallback a {
+      display: inline-block;
+      margin-top: 20px;
+      background: #1d9bf0;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 9999px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper" id="player-wrapper">
+    <!-- Intentamos cargar el video de Playmogo -->
+    <iframe 
+      id="video-frame"
+      src="https://playmogo.com/d/6c5rmiu5aer1" 
+      allowfullscreen 
+      allow="autoplay; fullscreen"
+      sandbox="allow-scripts allow-same-origin allow-popups allow-presentation">
+    </iframe>
+    
+    <!-- Fallback por si el iframe no carga bien -->
+    <div class="fallback" id="fallback">
+      <h2>Reproduce el video</h2>
+      <p>Toca el botón para abrir el reproductor</p>
+      <a href="https://playmogo.com/d/6c5rmiu5aer1" target="_blank" rel="noopener">
+        ▶ Ver video ahora
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // Si el iframe falla o tarda mucho, mostramos el botón
+    const frame = document.getElementById('video-frame');
+    const fallback = document.getElementById('fallback');
+    
+    setTimeout(() => {
+      // Algunos hosts bloquean iframes. Si quieres forzar el fallback, descomenta la siguiente línea:
+      // frame.style.display = 'none'; fallback.style.display = 'block';
+    }, 4000);
+  </script>
+</body>
+</html>
